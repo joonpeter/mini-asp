@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: was-deployment-mp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: was-deployment-mp
+  template:
+    metadata:
+      labels:
+        app: was-deployment-mp
+    spec:
+      containers:
+      - name: was-deployment-mp
+        image: acrmp01.azurecr.io/was-mp:v2
+        ports:
+        - containerPort: 8090
+        env:
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:mysql://mysql-mp.mysql.database.azure.com:3306/board?useSSL=true&requireSSL=false
+        - name: SPRING_DATASOURCE_USERNAME
+          value: user01@mysql-mp
+        - name: SPRING_DATASOURCE_PASSWORD
+          value: password1!
